@@ -12,21 +12,27 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(585, 537)
+        MainWindow.resize(497, 477)
         self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
         self.centralwidget.setObjectName("centralwidget")
         self.listWidget = QtWidgets.QListWidget(parent=self.centralwidget)
-        self.listWidget.setGeometry(QtCore.QRect(80, 90, 411, 301))
+        self.listWidget.setGeometry(QtCore.QRect(30, 60, 411, 301))
         self.listWidget.setObjectName("listWidget")
         self.btnMain = QtWidgets.QPushButton(parent=self.centralwidget)
         self.btnMain.setGeometry(QtCore.QRect(20, 10, 75, 23))
+        font = QtGui.QFont()
+        font.setBold(True)
+        font.setWeight(75)
+        self.btnMain.setFont(font)
+        self.btnMain.setStyleSheet("background-color: rgb(226, 226, 226);\n"
+"color: rgb(47, 57, 169)")
         self.btnMain.setObjectName("btnMain")
         self.btnDelete = QtWidgets.QPushButton(parent=self.centralwidget)
-        self.btnDelete.setGeometry(QtCore.QRect(380, 410, 111, 31))
+        self.btnDelete.setGeometry(QtCore.QRect(370, 390, 111, 31))
         self.btnDelete.setObjectName("btnDelete")
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=MainWindow)
-        self.menubar.setGeometry(QtCore.QRect(0, 0, 585, 21))
+        self.menubar.setGeometry(QtCore.QRect(0, 0, 497, 21))
         self.menubar.setObjectName("menubar")
         MainWindow.setMenuBar(self.menubar)
         self.statusbar = QtWidgets.QStatusBar(parent=MainWindow)
@@ -39,5 +45,5 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
         MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
-        self.btnMain.setText(_translate("MainWindow", "Quay lại"))
+        self.btnMain.setText(_translate("MainWindow", "Back"))
         self.btnDelete.setText(_translate("MainWindow", "Xóa tài khoản"))

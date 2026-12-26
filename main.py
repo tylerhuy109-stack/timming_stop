@@ -127,12 +127,15 @@ class playGame(QMainWindow,QLCDNumber):
     def start_time(self):
         if not self.running:
             self.running = True
-            self.timer.start()
+            self.timer.start() 
             
     def stop_time(self):
         if self.running:
             self.running = False
             self.timer.stop()
+        displayed_time = float(f"{self.elapsed_time:.2f}")
+        difference = abs(self.target - displayed_time)
+        self.value.setText(f"Chênh lệch: {difference:.2f} giây")
             
     def reset_time(self):
         self.timer.stop()
@@ -157,8 +160,9 @@ class playGame(QMainWindow,QLCDNumber):
             target = round(random.uniform(4, 8), 1)
         elif self.Difficulty == "Help":
             target = round(random.uniform(7, 10), 2)
-
-
+        self.target = target
+        self.time.setText(f"Target: {target}")
+        self.value.setText("Chênh lệch: --")
     def update_time(self):
         self.elapsed_time += 0.01
         self.lcdNumber.display(f"{self.elapsed_time:.2f}")
@@ -208,5 +212,5 @@ if __name__ == '__main__':
     register = Register()
     main = Main()
     acc_info = Acc_info()
-
     app.exec() 
+

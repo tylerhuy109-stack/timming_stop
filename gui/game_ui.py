@@ -124,7 +124,7 @@ class Ui_MainWindow(object):
         self.widget_2.setStyleSheet("background-color: rgb(51, 52, 70);")
         self.widget_2.setObjectName("widget_2")
         self.listWidget = QtWidgets.QListWidget(parent=self.widget_2)
-        self.listWidget.setGeometry(QtCore.QRect(20, 20, 256, 192))
+        self.listWidget.setGeometry(QtCore.QRect(20, 20, 256, 431))
         self.listWidget.setObjectName("listWidget")
         self.horizontalLayout.addWidget(self.widget_2)
         MainWindow.setCentralWidget(self.centralwidget)
